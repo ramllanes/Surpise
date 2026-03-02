@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Love You So Much</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="logo/icons8-heart-80.png" type="image/x-icon">
+</head>
+
+<body>
+
+    <nav class="Header">
+        <div class="Love-Logo">
+            <img src="logo/icons8-heart-80.png" alt="" srcset="">
+        </div>
+        <div class="nav-content">
+            <a href="">Home</a>
+            <a href="">Dates</a>
+            <a href="">Sorry</a>
+        </div>
+    </nav>
+
+    <section class="Envelop" id="envelopSection">
+        <div class="envelop-card">
+            <div class="flap" id="flap"></div>
+
+            <div class="button-open">
+                <button id="openBtn">Open</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="HomePage">
+        <div class="Sorry-Text">
+            <div class="Love-Content">
+                <p class="quote">
+                    I never meant to hurt you, but I did and for that, I’m deeply sorry. Your feelings matter to me more
+                    than my pride
+                </p>
+                <p class="explain">
+                    I never meant to hurt you, but I understand now that my actions did exactly that. I’m deeply sorry
+                    for the pain I caused and for not being more careful with your feelings. You matter to me more than
+                    my pride, more than being right, and more than any excuse I could make. I truly regret my mistake
+                    and hope, in time, I can show you how much I care through my actions
+                </p>
+               <div class="container">
+                    <button class="btn-letter">View-Letter</button>
+               </div>
+            </div>
+        </div>
+        <div class="Image-Love">
+            <div class="image-Container">
+                <img src="image/616477537_4781470502079731_4900908520193161266_n.jpg" alt="" srcset="">
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const openBtn = document.getElementById("openBtn");
+        const flap = document.getElementById("flap");
+        const envelopSection = document.getElementById("envelopSection");
+        const homePage = document.querySelector(".HomePage");
+
+        openBtn.addEventListener("click", () => {
+
+            flap.parentElement.classList.add("open");
+            openBtn.style.display = "none";
+
+
+            setTimeout(() => {
+                envelopSection.classList.add("hide");
+            }, 800);
+
+
+            setTimeout(() => {
+                envelopSection.style.display = "none";
+                homePage.classList.add("show");
+            }, 1600);
+        });
+    </script>
+
+</body>
+
+</html>

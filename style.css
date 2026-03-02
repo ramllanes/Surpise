@@ -1,0 +1,279 @@
+body {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #ce8585;;
+}
+
+
+.Header {
+
+    height: 56px;
+    display: grid;
+    align-items: center;
+    justify-content: space-between;
+    grid-template-columns: 250px 1fr;
+}
+
+
+.Love-Logo {
+
+    display: flex;
+    align-items: center;
+    justify-content: start;
+}
+
+
+.Love-Logo img {
+
+    height: 50px;
+    padding-left: 50px;
+}
+
+
+.nav-content {
+
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 10px;
+}
+
+
+.nav-content a {
+
+    text-decoration: none;
+    font-size: 20px;
+    color: #7e3956;
+    font-weight: 300;
+}
+
+
+.HomePage {
+    height: 100vh;
+    background-color: #ce8585;
+    display: none;
+    flex-direction: row;
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+
+.Envelop {
+
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+
+.envelop-card {
+
+    position: relative;
+    border-radius: 10px;
+    height: 400px;
+    width: 1000px;
+    overflow: hidden;
+    background-color: #eeb2b2;
+}
+
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+
+    border-left: 500px solid transparent;
+    border-right: 500px solid transparent;
+    border-top: 200px solid #e0c7c7;
+
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 3;
+}
+
+
+.button-open {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5; 
+}
+
+
+.button-open button {
+    padding: 12px 30px;
+    font-size: 16px;
+    background-color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button-open button:hover {
+    background-color: #f1f1f1;
+}
+
+
+.open .flap {
+    transform: translateX(-50%) rotateX(180deg);
+}
+
+.hide {
+    opacity: 0;
+    transform: translateY(-50px);
+}
+
+
+.Sorry-Text {
+
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+
+.Love-Content {
+
+    height: 400px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    animation: fadeUp 1.2s ease forwards;
+}
+
+
+.quote {
+
+    font-size: 2.5rem;
+    font-weight: 300;
+    max-width: 85%;
+    color: #7e3956;
+}
+
+
+.explain {
+
+    font-size: 17px;
+    max-width: 85%;
+    line-height: 1.5;
+    color: #7e3956;
+}
+
+
+.Image-Love {
+    
+    display: flex;
+    flex: 1;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.image-Container {
+
+    height: 800px;
+    width: 550px;
+}
+
+
+.image-Container img {
+
+    height: 100%;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pageReveal {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes imageReveal {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+
+.HomePage.show {
+    display: flex;
+    animation: pageReveal 1.2s ease forwards;
+}
+
+.HomePage.show .Love-Content {
+    animation: textReveal 1.2s ease forwards;
+    animation-delay: 0.4s;
+}
+
+.HomePage.show .image-Container {
+    animation: imageReveal 1.4s ease forwards;
+    animation-delay: 0.6s;
+}
+
+
+/* .container {
+
+    display: flex;
+    align-items: start;
+    justify-content: start;
+    width: 100%;
+    padding-left: 15%;
+}
+
+
+.btn-letter {
+
+    padding: 10px 50px;
+    border: none;
+    border-radius: 9px;
+    background-color: #7e3956;
+    color: #ffffff;
+    tra
+} */
